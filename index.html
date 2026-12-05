@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Corner | متجر الحلويات</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lalezar&display=swap');
+
+:root{
+ --main:#8b4b35;
+ --main-dark:#693725;
+ --dark:#38251f;
+ --light:#fff8f2;
+ --gold:#e7b77e;
+ --muted:#6f645d;
+ --white:#fff;
+ --border:#eadfd5;
+ --shadow:0 10px 30px rgba(64,37,25,.08);
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;
+ --display:'Lalezar','Cairo',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:var(--light);color:var(--dark);font-size:15px;line-height:1.7}
+button,input,textarea,select{font-family:inherit;font-size:inherit}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.35}
+h3{font-weight:700}
+
+/* keyboard focus */
+:focus-visible{outline:3px solid var(--dark);outline-offset:3px;border-radius:6px}
+.hero :focus-visible,footer :focus-visible,.chat-head :focus-visible{outline-color:#fff}
+.primary:focus-visible{outline-color:var(--dark);box-shadow:0 0 0 3px #fff}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none;border-color:var(--main);box-shadow:0 0 0 3px #8b4b3530}
+
+/* LOGIN */
+#loginPage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:var(--s5);background:#f3e6d8}
+.login-box{width:100%;max-width:430px;background:var(--white);border-radius:24px;padding:var(--s6);box-shadow:var(--shadow);text-align:center}
+.logo{width:72px;height:72px;border-radius:22px;background:#f5e5d5;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto var(--s3)}
+.login-box h1{font-size:34px;margin-bottom:var(--s1)}
+.login-box>p{color:var(--muted);font-size:14px;margin-bottom:var(--s5)}
+.tabs{display:flex;background:#f6f0eb;border-radius:12px;padding:var(--s1);margin-bottom:var(--s5)}
+.tabs button{flex:1;padding:var(--s3);border-radius:9px;background:transparent;color:#5d514b;font-weight:600}
+.tabs button.active{background:var(--white);color:var(--main);font-weight:800;box-shadow:0 2px 8px #0000000d}
+.field{text-align:right;margin-bottom:var(--s4)}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:var(--s2)}
+.field input,.field textarea,.field select{width:100%;padding:var(--s3) var(--s4);border:1px solid #d9cbbf;border-radius:11px;background:var(--white);color:var(--dark)}
+.field textarea{resize:vertical}
+.primary{background:var(--main);color:#fff;padding:var(--s3) var(--s5);border-radius:11px;font-weight:800;transition:background .2s}
+.primary:hover{background:var(--main-dark)}
+.full{width:100%}
+.login-note{font-size:12px;color:var(--muted);margin-top:var(--s5)}
+
+.tabs.sub{background:transparent;border:1px solid var(--border)}
+.link-btn{display:block;margin:var(--s4) auto 0;background:none;color:var(--main);font-weight:700;text-decoration:underline;font-size:13px}
+.hint{font-size:12px;color:var(--muted);margin-top:var(--s2)}
+.login-box .primary:disabled{opacity:.6;cursor:wait}
+
+/* APP */
+#app{min-height:100vh;display:flex;flex-direction:column}
+#app>main{flex:1;width:88%}
+.topbar{height:76px;background:var(--white);display:flex;align-items:center;justify-content:space-between;padding:0 6%;box-shadow:0 3px 15px #00000010;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:var(--s3);font-family:var(--display);font-size:26px;color:var(--main)}
+.brand-icon{background:#f5e5d5;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:22px}
+.nav{display:flex;align-items:center;gap:var(--s5)}
+.nav button{background:none;color:#4d423c;font-weight:700;font-size:14px;padding:var(--s1) 0;border-bottom:2px solid transparent}
+.nav button:hover{color:var(--main);border-bottom-color:var(--main)}
+.nav .cart-btn{background:#f7eee7;padding:var(--s2) var(--s4);border-radius:10px;color:var(--main);border-bottom:0}
+.nav .cart-btn:hover{background:var(--main);color:#fff}
+#cartCount{display:inline-block;min-width:22px;padding:0 6px;margin-right:var(--s1);border-radius:11px;background:var(--main);color:#fff;font-size:12px;text-align:center}
+.cart-btn:hover #cartCount{background:#fff;color:var(--main)}
+.user-area{display:flex;align-items:center;gap:var(--s3);font-size:13px}
+.logout{background:#f8eeee;color:#8f3a3a;padding:var(--s2) var(--s3);border-radius:9px;font-weight:700}
+.logout:hover{background:#8f3a3a;color:#fff}
+.container{width:88%;max-width:1250px;margin:auto}
+
+/* HERO */
+.hero{margin:var(--s6) auto;background:#43271d;border-radius:24px;display:grid;grid-template-columns:1.15fr .85fr;gap:var(--s6);align-items:center;padding:var(--s7) 6%;color:#fff}
+.hero h2{font-size:46px;margin-bottom:var(--s3)}
+.hero p{color:#f0ded1;font-size:15px;margin-bottom:var(--s5);max-width:480px}
+.hero .primary{background:var(--gold);color:#3a2218}
+.hero .primary:hover{background:#f6d3a8;color:#3a2218}
+.hero-menu{background:var(--light);color:var(--dark);border-radius:18px;padding:var(--s4) var(--s5)}
+.hero-menu h3{font-size:14px;color:var(--muted);margin-bottom:var(--s2)}
+.menu-row{display:grid;grid-template-columns:40px 1fr auto auto;gap:var(--s3);align-items:center;padding:var(--s3) 0;border-bottom:1px solid var(--border)}
+.menu-row:last-child{border-bottom:0}
+.menu-row .thumb{width:40px;height:40px;border-radius:10px;background:#f6e9dc;display:grid;place-items:center;font-size:22px;overflow:hidden}
+.menu-row .thumb img{width:100%;height:100%;object-fit:cover}
+.menu-row b{font-size:14px}
+
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:var(--s6) 0 var(--s4)}
+.section-head h2{font-size:30px}
+.section-head p{font-size:13px;color:var(--muted)}
+.categories{display:flex;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s5)}
+.category{padding:var(--s2) var(--s4);background:var(--white);border:1px solid var(--border);border-radius:30px;color:#5d514b;font-size:13px;font-weight:700}
+.category.active{background:var(--main);color:#fff;border-color:var(--main)}
+.category:hover{border-color:var(--main);color:var(--main)}
+.category.active:hover{background:var(--main-dark);color:#fff}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5);margin-bottom:var(--s7)}
+.product{background:var(--white);border-radius:16px;overflow:hidden;border:1px solid var(--border);display:flex;flex-direction:column}
+.product-img{height:180px;background:#f6e9dc;display:flex;align-items:center;justify-content:center;font-size:76px;overflow:hidden}
+.product-img img{width:100%;height:100%;object-fit:cover}
+.product-info{padding:var(--s4);display:flex;flex-direction:column;flex:1}
+.product-info h3{font-size:17px;margin-bottom:var(--s1)}
+.product-info p{font-size:13px;color:var(--muted);flex:1}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:var(--s4)}
+.price{font-weight:800;font-size:16px;color:var(--main)}
+.add-btn{background:#f3e6dc;color:var(--main-dark);border-radius:9px;padding:var(--s2) var(--s3);font-weight:800;font-size:13px}
+.add-btn:hover{background:var(--main);color:#fff}
+
+/* FOOTER */
+footer{background:var(--dark);color:#fff;padding:var(--s6) 6%;text-align:center}
+footer h2{font-size:28px}
+footer p{font-size:13px;color:#e3d2c6;margin-top:var(--s2)}
+
+/* PANELS */
+.panel{background:var(--white);border-radius:16px;padding:var(--s5);margin:var(--s5) 0;box-shadow:var(--shadow)}
+.panel h2{font-size:26px;margin-bottom:var(--s4)}
+.panel .section-head{margin:0 0 var(--s4)}
+.panel .section-head h2{margin-bottom:0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:900px}
+th,td{padding:var(--s3) var(--s4);text-align:right;border-bottom:1px solid var(--border);font-size:13px}
+th{background:#faf5f0;color:var(--main-dark)}
+td .product-thumb{display:inline-block;width:28px;text-align:center}
+.small-btn{padding:var(--s2) var(--s3);border-radius:8px;font-size:12px;font-weight:700;margin:2px}
+.edit{background:#eaf1fa;color:#2c5384}
+.edit:hover{background:#2c5384;color:#fff}
+.delete{background:#fbeaea;color:#963a3a}
+.delete:hover{background:#963a3a;color:#fff}
+.status{display:inline-block;background:#fff2dc;color:#7a531a;padding:2px var(--s3);border-radius:20px;font-size:12px;font-weight:700}
+.badge{display:inline-block;min-width:20px;padding:0 var(--s2);border-radius:11px;background:#a63d2a;color:#fff;font-size:12px;font-weight:700;text-align:center;margin-right:var(--s1)}
+.order-note{display:block;color:var(--muted);font-size:12px}
+select{padding:var(--s2) var(--s3);border:1px solid #d9cbbf;border-radius:9px;background:var(--white);color:var(--dark)}
+.stats{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:var(--s4);margin:var(--s5) 0}
+.stat{background:var(--white);padding:var(--s5);border-radius:16px;box-shadow:var(--shadow)}
+.stat p{font-size:13px;color:var(--muted)}
+.stat h3{font-family:var(--display);font-weight:400;font-size:32px;color:var(--main);margin-top:var(--s1)}
+.stat-main{background:var(--dark)}
+.stat-main p{color:#e3d2c6}
+.stat-main h3{color:#fff;font-size:44px}
+.admin-tabs{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s5)}
+.admin-tabs button{padding:var(--s3) var(--s4);border-radius:10px;background:#f7eee7;color:var(--main-dark);font-weight:700}
+.admin-tabs button:hover{background:var(--main);color:#fff}
+
+/* CART */
+.cart-row{display:flex;justify-content:space-between;align-items:center;padding:var(--s3) 0;border-bottom:1px solid var(--border);gap:var(--s3)}
+.cart-row small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:var(--s2)}
+.qty button{width:36px;height:36px;border-radius:8px;background:#f5e8de;color:var(--main-dark);font-weight:bold}
+.qty button:hover{background:var(--main);color:#fff}
+.qty .small-btn{width:auto;height:auto;margin:0 0 0 0;padding:var(--s2) var(--s3)}
+.qty .small-btn.delete:hover{background:#963a3a}
+.total{font-size:20px;font-weight:800;color:var(--main);margin:var(--s5) 0}
+
+/* CHAT */
+.chat-box{background:var(--white);border-radius:16px;overflow:hidden;border:1px solid var(--border);margin:var(--s5) 0}
+.chat-head{background:var(--main-dark);color:#fff;padding:var(--s4);font-weight:800}
+.chat-messages{height:330px;overflow-y:auto;padding:var(--s4);background:#fffaf6}
+.message{max-width:78%;padding:var(--s3) var(--s4);border-radius:13px;margin-bottom:var(--s3);font-size:14px;line-height:1.7}
+.message.customer{background:#f1e4d9;margin-right:auto;border-bottom-right-radius:3px}
+.message.admin{background:#e3eedf;margin-left:auto;border-bottom-left-radius:3px}
+.message small{display:block;font-size:11px;color:#5d514b;margin-top:var(--s1)}
+.chat-send{display:flex;gap:var(--s2);padding:var(--s3);border-top:1px solid var(--border)}
+.chat-send input{flex:1;border:1px solid #d9cbbf;border-radius:10px;padding:var(--s3)}
+.empty{text-align:center;padding:var(--s7) var(--s4);color:var(--muted)}
+.modal-bg{position:fixed;inset:0;background:#0007;z-index:30;display:grid;place-items:center;padding:var(--s4)}
+.modal{background:var(--white);padding:var(--s5);border-radius:18px;width:100%;max-width:470px;max-height:90vh;overflow:auto}
+.modal h3{font-size:18px;margin-bottom:var(--s4)}
+.close{float:left;background:#f3e9e2;color:var(--dark);padding:var(--s2) var(--s3);border-radius:8px}
+.close:hover{background:var(--dark);color:#fff}
+.toast{position:fixed;bottom:var(--s5);left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:var(--s3) var(--s5);border-radius:10px;z-index:100;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+
+@media(max-width:900px){
+ .products{grid-template-columns:repeat(2,1fr)}
+ .nav{gap:var(--s3)}
+ .hero{grid-template-columns:1fr;padding:var(--s6) 6%}
+ .hero h2{font-size:34px}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat-main{grid-column:1/-1}
+}
+@media(max-width:600px){
+ .topbar{height:auto;padding:var(--s3) 5%;flex-wrap:wrap;gap:var(--s3)}
+ .nav{order:3;width:100%;justify-content:space-between;gap:var(--s2)}
+ .nav button{font-size:13px}
+ .user-area{font-size:12px}
+ .container{width:92%}
+ .hero h2{font-size:29px}
+ .products{gap:var(--s3)}
+ .product-img{height:130px;font-size:52px}
+ .product-info{padding:var(--s3)}
+ .product-info h3{font-size:15px}
+ .product-info p{font-size:12px}
+ .product-bottom{flex-direction:column;align-items:stretch;gap:var(--s2)}
+ .add-btn{padding:var(--s2)}
+ .stats{grid-template-columns:1fr}
+ .login-box{padding:var(--s5)}
+ .section-head h2{font-size:25px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="loginPage" class="hidden">
+ <div class="login-box">
+  <div class="logo">🍰</div>
+  <h1>Sweet Corner</h1>
+  <p>سجّل دخولك أو أنشئ حساباً لتتابع طلباتك.</p>
+  <div class="tabs">
+   <button id="customerTab" class="active" onclick="showLoginType('customer')">دخول العملاء</button>
+   <button id="adminTab" onclick="showLoginType('admin')">دخول الإدارة</button>
+  </div>
+
+  <div id="customerLogin">
+   <div class="tabs sub">
+    <button id="custLoginTab" class="active" onclick="showCustMode('login')">تسجيل الدخول</button>
+    <button id="custRegTab" onclick="showCustMode('register')">حساب جديد</button>
+   </div>
+   <div class="field hidden" id="regNameField">
+    <label for="customerName">الاسم الكامل</label>
+    <input id="customerName" placeholder="اكتب اسمك" maxlength="40" autocomplete="name">
+   </div>
+   <div class="field">
+    <label for="customerPhone">رقم الهاتف</label>
+    <input id="customerPhone" placeholder="07XXXXXXXX" type="tel" inputmode="tel" maxlength="20" autocomplete="tel">
+   </div>
+   <div class="field">
+    <label for="customerPassword">كلمة المرور</label>
+    <input id="customerPassword" type="password" placeholder="كلمة المرور" maxlength="72" autocomplete="current-password">
+   </div>
+   <button id="custSubmit" class="primary full" onclick="customerSubmit()">تسجيل الدخول</button>
+  </div>
+
+  <div id="adminLogin" class="hidden">
+   <div class="field">
+    <label for="adminEmail">البريد الإلكتروني</label>
+    <input id="adminEmail" type="email" placeholder="name@example.com" maxlength="120" autocomplete="username" dir="ltr">
+   </div>
+   <div class="field">
+    <label for="adminPassword">كلمة المرور</label>
+    <input id="adminPassword" type="password" placeholder="كلمة المرور" maxlength="72" autocomplete="current-password">
+   </div>
+   <button class="primary full" onclick="adminLogin()">تسجيل دخول الإدارة</button>
+   <button class="link-btn" onclick="adminSignUp()">أول مرة؟ أنشئ كلمة مرور للأدمن</button>
+   <p class="hint">سيصلك رابط تأكيد على البريد، افتحه ثم سجّل الدخول (8 أحرف على الأقل).</p>
+  </div>
+  <div class="login-note">Sweet Corner © 2026 - جميع الحقوق محفوظة</div>
+ </div>
+</section>
+
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+ <header class="topbar">
+  <div class="brand"><span class="brand-icon">🍰</span> Sweet Corner</div>
+  <nav class="nav" id="customerNav">
+   <button onclick="showPage('home')">الرئيسية</button>
+   <button onclick="showPage('home','products')">المنتجات</button>
+   <button onclick="showPage('orders')">طلباتي</button>
+   <button onclick="showPage('chat')">تواصل معنا</button>
+   <button class="cart-btn" onclick="showPage('cart')">السلة <span id="cartCount" aria-label="عدد المنتجات في السلة">0</span></button>
+  </nav>
+  <nav class="nav hidden" id="adminNav">
+   <button onclick="showPage('dashboard')">لوحة التحكم</button>
+   <button onclick="showPage('manageProducts')">المنتجات</button>
+   <button onclick="showPage('adminOrders')">الطلبات</button>
+   <button onclick="showPage('adminChat')">الرسائل <span id="adminMsgBadge" class="badge hidden">0</span></button>
+  </nav>
+  <div class="user-area">
+   <span id="welcomeUser"></span>
+   <button class="logout" onclick="logout()">خروج</button>
+  </div>
+ </header>
+
+ <main class="container">
+  <!-- HOME -->
+  <section id="homePage">
+   <div class="hero">
+    <div class="hero-content">
+     <h2>كيك وشوكولاتة وحلويات شرقية، تصلك إلى عنوانك</h2>
+     <p>اختر من القائمة، أضف ما تريد إلى السلة، واكتب عنوان التوصيل. تتابع حالة طلبك من صفحة طلباتي.</p>
+     <button class="primary" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">تصفح المنتجات</button>
+    </div>
+    <aside class="hero-menu" aria-label="من القائمة">
+     <h3>من القائمة</h3>
+     <div id="heroMenu"></div>
+    </aside>
+   </div>
+   <div class="section-head">
+    <div><h2>تسوق حسب التصنيف</h2><p>اختر القسم المفضل لديك</p></div>
+   </div>
+   <div class="categories" id="categories"></div>
+   <div id="productsSection">
+    <div class="section-head">
+     <div><h2>منتجاتنا المميزة</h2><p>اختر حلوياتك المفضلة</p></div>
+    </div>
+    <div class="products" id="productsGrid"></div>
+   </div>
+  </section>
+
+  <!-- CART -->
+  <section id="cartPage" class="hidden">
+   <div class="panel">
+    <h2>سلة المشتريات</h2>
+    <div id="cartItems"></div>
+    <div class="total" id="cartTotal"></div>
+    <div class="field">
+     <label>عنوان التوصيل</label>
+     <textarea id="deliveryAddress" rows="3" placeholder="اكتب عنوانك بالتفصيل"></textarea>
+    </div>
+    <div class="field">
+     <label>ملاحظات على الطلب (اختياري)</label>
+     <input id="orderNotes" placeholder="أي ملاحظات إضافية؟">
+    </div>
+    <button class="primary" onclick="placeOrder()">تأكيد الطلب</button>
+   </div>
+  </section>
+
+  <!-- CUSTOMER ORDERS -->
+  <section id="ordersPage" class="hidden">
+   <div class="panel">
+    <h2>طلباتي</h2>
+    <div id="customerOrders"></div>
+   </div>
+  </section>
+
+  <!-- CUSTOMER CHAT -->
+  <section id="chatPage" class="hidden">
+   <div class="panel">
+    <h2>تواصل مع الإدارة</h2>
+    <p style="color:var(--muted);font-size:13px">اكتب سؤالك عن طلب أو منتج، وسيرد عليك فريق المتجر هنا.</p>
+    <div class="chat-box">
+     <div class="chat-head">خدمة عملاء Sweet Corner</div>
+     <div class="chat-messages" id="customerMessages"></div>
+     <div class="chat-send">
+      <input id="customerMessageInput" placeholder="اكتب رسالتك هنا..." onkeydown="if(event.key==='Enter')sendCustomerMessage()">
+      <button class="primary" onclick="sendCustomerMessage()">إرسال</button>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- ADMIN DASHBOARD -->
+  <section id="dashboardPage" class="hidden">
+   <div class="section-head"><div><h2>لوحة تحكم الإدارة</h2><p>ملخص المنتجات والطلبات والمبيعات</p></div></div>
+   <div class="stats">
+    <div class="stat stat-main"><p>المبيعات المكتملة</p><h3 id="statSales">0 د.أ</h3></div>
+    <div class="stat"><p>إجمالي الطلبات</p><h3 id="statOrders">0</h3></div>
+    <div class="stat"><p>إجمالي المنتجات</p><h3 id="statProducts">0</h3></div>
+   </div>
+   <div class="panel">
+    <h2>إدارة المتجر</h2>
+    <p style="color:var(--muted)">أضف المنتجات وعدّلها، حدّث حالة الطلبات، وردّ على رسائل العملاء.</p>
+    <div class="admin-tabs">
+     <button onclick="showPage('manageProducts')">إدارة المنتجات</button>
+     <button onclick="showPage('adminOrders')">عرض الطلبات</button>
+     <button onclick="showPage('adminChat')">محادثات العملاء</button>
+    </div>
+   </div>
+  </section>
+
+  <!-- ADMIN PRODUCTS -->
+  <section id="manageProductsPage" class="hidden">
+   <div class="panel">
+    <div class="section-head"><h2>إدارة المنتجات</h2><button class="primary" onclick="openProductModal()">+ إضافة منتج</button></div>
+    <div class="table-wrap">
+     <table><thead><tr><th>المنتج</th><th>التصنيف</th><th>السعر</th><th>الإجراءات</th></tr></thead>
+     <tbody id="adminProductsTable"></tbody></table>
+    </div>
+   </div>
+  </section>
+
+  <!-- ADMIN ORDERS -->
+  <section id="adminOrdersPage" class="hidden">
+   <div class="panel">
+    <h2>إدارة الطلبات</h2>
+    <div class="table-wrap">
+     <table><thead><tr><th>رقم الطلب</th><th>العميل</th><th>الهاتف</th><th>المنتجات والملاحظات</th><th>المبلغ</th><th>العنوان</th><th>الحالة</th><th>تحديث</th></tr></thead>
+     <tbody id="adminOrdersTable"></tbody></table>
+    </div>
+   </div>
+  </section>
+
+  <!-- ADMIN CHAT -->
+  <section id="adminChatPage" class="hidden">
+   <div class="panel">
+    <h2>رسائل العملاء</h2>
+    <div id="chatCustomers"></div>
+    <div id="adminChatArea" class="hidden">
+     <h3 id="chatCustomerTitle" style="margin:15px 0"></h3>
+     <div class="chat-box">
+      <div class="chat-head">محادثة العميل</div>
+      <div class="chat-messages" id="adminMessages"></div>
+      <div class="chat-send">
+       <input id="adminMessageInput" placeholder="اكتب ردك..." onkeydown="if(event.key==='Enter')sendAdminMessage()">
+       <button class="primary" onclick="sendAdminMessage()">إرسال الرد</button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+ </main>
+ <footer>
+  <h2>Sweet Corner</h2>
+  <p>اطلب من الموقع، ويصلك الطلب على العنوان الذي تكتبه.</p>
+  <p>© 2026 Sweet Corner. جميع الحقوق محفوظة.</p>
+ </footer>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div id="productModal" class="modal-bg hidden">
+ <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <button class="close" onclick="closeProductModal()" aria-label="إغلاق">✕</button>
+  <h3 id="modalTitle">إضافة منتج جديد</h3>
+  <input type="hidden" id="editProductId">
+  <div class="field"><label>اسم المنتج</label><input id="pName" placeholder="اسم المنتج"></div>
+  <div class="field"><label>وصف المنتج</label><textarea id="pDescription" rows="2" placeholder="وصف قصير"></textarea></div>
+  <div class="field"><label>السعر بالدينار الأردني</label><input id="pPrice" type="number" min="0" step=".01"></div>
+  <div class="field"><label>التصنيف</label>
+   <select id="pCategory" onchange="toggleNewCategory()"></select>
+   <input id="pNewCategory" class="hidden" placeholder="اسم التصنيف الجديد" maxlength="30" style="margin-top:8px">
+  </div>
+  <div class="field"><label>رمز تعبيري أو رابط صورة</label><input id="pImage" placeholder="🍰 أو https://..."></div>
+  <button class="primary full" onclick="saveProduct()">حفظ المنتج</button>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script>
+/* ===== Supabase config (publishable key only - safe for the browser) ===== */
+const SUPABASE_URL="https://rwmgpqvoabnrdptxxkgy.supabase.co";
+const SUPABASE_KEY="sb_publishable_8jrSIoPS0OPOvXAG1WQKpg_O8j1QEdS";
+const PHONE_DOMAIN="@sweetcorner.app";
+const ADMIN_NAME="الإدارة";
+const ORDER_STATUSES=["قيد المراجعة","قيد التحضير","في الطريق","مكتمل","ملغي"];
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let products=[],orders=[],messages=[],profiles={};
+let cart=[],currentUser=null,role=null;
+let selectedCategory="الكل",selectedChatId=null,currentPage="home",custMode="login";
+let authBusy=false,placing=false,sending=false;
+
+const el=id=>document.getElementById(id);
+function money(n){return Number(n).toFixed(2)+" د.أ"}
+
+/* ===== mappers (DB row -> UI shape) ===== */
+const mapProduct=p=>({id:p.id,name:p.name,description:p.description,price:Number(p.price),category:p.category,image:p.image});
+const mapOrder=o=>({id:o.id,userId:o.user_id,customer:o.customer_name,phone:o.phone,items:Array.isArray(o.items)?o.items:[],total:Number(o.total),address:o.address,notes:o.notes||"",status:o.status,date:new Date(o.created_at).toLocaleString("ar-JO")});
+const mapMsg=m=>({id:m.id,customerId:m.customer_id,text:m.text,sender:m.sender,senderName:m.sender_name,read:m.read_by_admin,time:new Date(m.created_at).toLocaleTimeString("ar-JO")});
+
+/* ===== data loading ===== */
+async function loadProducts(){const{data,error}=await sb.from("products").select("*").order("id");if(error)throw error;products=data.map(mapProduct)}
+async function loadOrders(){const{data,error}=await sb.from("orders").select("*").order("created_at",{ascending:false});if(error)throw error;orders=data.map(mapOrder)}
+async function loadMessages(){const{data,error}=await sb.from("messages").select("*").order("created_at",{ascending:true}).order("id",{ascending:true});if(error)throw error;messages=data.map(mapMsg)}
+async function loadProfiles(){const{data,error}=await sb.from("profiles").select("id,name,phone");if(error)throw error;profiles={};data.forEach(p=>profiles[p.id]=p)}
+async function refreshData(page){
+ if(["home","cart","manageProducts","dashboard"].includes(page))await loadProducts();
+ if(["orders","dashboard","adminOrders"].includes(page))await loadOrders();
+ if(["chat","adminChat"].includes(page))await loadMessages();
+ if(page==="adminChat"&&role==="admin")await loadProfiles();
+}
+
+/* ===== session helpers ===== */
+function storeSession(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function loadSession(k){try{const v=sessionStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
+
+function normalizePhone(raw){
+ let s=String(raw||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+ s=s.replace(/[\s\-()]/g,"");
+ if(s.startsWith("+"))s=s.slice(1);
+ if(s.startsWith("00"))s=s.slice(2);
+ if(s.startsWith("962"))s="0"+s.slice(3);
+ else if(/^7[789]\d{7}$/.test(s))s="0"+s;
+ return /^07[789]\d{7}$/.test(s)?s:null;
+}
+
+/* ===== login UI ===== */
+function showLoginType(type){
+ el("customerLogin").classList.toggle("hidden",type!=="customer");
+ el("adminLogin").classList.toggle("hidden",type!=="admin");
+ el("customerTab").classList.toggle("active",type==="customer");
+ el("adminTab").classList.toggle("active",type==="admin");
+}
+function showCustMode(mode){
+ custMode=mode;
+ const reg=mode==="register";
+ el("regNameField").classList.toggle("hidden",!reg);
+ el("custLoginTab").classList.toggle("active",!reg);
+ el("custRegTab").classList.toggle("active",reg);
+ el("custSubmit").textContent=reg?"إنشاء الحساب والدخول":"تسجيل الدخول";
+ el("customerPassword").setAttribute("autocomplete",reg?"new-password":"current-password");
+}
+function showLogin(){el("loginPage").classList.remove("hidden")}
+
+async function registerErrorText(error){
+ let code="";
+ try{code=(await error.context.json()).error}catch(e){}
+ return({
+  phone_exists:"هذا الرقم مسجّل مسبقاً. سجّل الدخول بدلاً من ذلك.",
+  invalid_name:"الاسم غير صالح (حرفان على الأقل)",
+  invalid_phone:"رقم الهاتف غير صحيح",
+  invalid_password:"كلمة المرور يجب أن تكون بين 6 و72 حرفاً"
+ })[code]||"تعذّر إنشاء الحساب، حاول لاحقاً";
+}
+
+async function customerSubmit(){
+ if(authBusy)return;
+ const phone=normalizePhone(el("customerPhone").value);
+ const password=el("customerPassword").value;
+ if(!phone){toast("اكتب رقم هاتف أردني صحيح مثل 0791234567");return}
+ if(!password){toast("اكتب كلمة المرور");return}
+ authBusy=true;
+ try{
+  if(custMode==="register"){
+   const name=el("customerName").value.trim();
+   if(name.length<2){toast("اكتب اسمك الكامل");return}
+   if(password.length<6){toast("كلمة المرور يجب أن تكون 6 أحرف على الأقل");return}
+   const{error}=await sb.functions.invoke("register",{body:{name,phone,password}});
+   if(error){toast(await registerErrorText(error));return}
+  }
+  const{error}=await sb.auth.signInWithPassword({email:phone+PHONE_DOMAIN,password});
+  if(error){toast("رقم الهاتف أو كلمة المرور غير صحيحة");return}
+  await beginSession("customer");
+ }catch(e){console.error(e);toast("تعذّر الاتصال بالخادم، حاول مرة أخرى")}
+ finally{authBusy=false}
+}
+
+async function adminLogin(){
+ if(authBusy)return;
+ const email=el("adminEmail").value.trim().toLowerCase();
+ const password=el("adminPassword").value;
+ if(!email||!password){toast("اكتب البريد وكلمة المرور");return}
+ authBusy=true;
+ try{
+  const{error}=await sb.auth.signInWithPassword({email,password});
+  if(error){
+   toast(/not confirmed/i.test(error.message)?"أكّد بريدك الإلكتروني أولاً من الرابط المرسل إليك":"البريد أو كلمة المرور غير صحيحة");
+   return;
+  }
+  await beginSession("admin");
+ }catch(e){console.error(e);toast("تعذّر الاتصال بالخادم، حاول مرة أخرى")}
+ finally{authBusy=false}
+}
+async function adminSignUp(){
+ if(authBusy)return;
+ const email=el("adminEmail").value.trim().toLowerCase();
+ const password=el("adminPassword").value;
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){toast("اكتب البريد الإلكتروني للأدمن");return}
+ if(password.length<8){toast("كلمة المرور يجب أن تكون 8 أحرف على الأقل");return}
+ authBusy=true;
+ try{
+  const{data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{name:ADMIN_NAME}}});
+  if(error){toast(/rate/i.test(error.message)?"محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة":"تعذّر إنشاء الحساب");return}
+  if(data.session){await beginSession("admin");return}
+  if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0){toast("هذا البريد مسجّل مسبقاً، استخدم تسجيل الدخول");return}
+  toast("تم إرسال رابط التأكيد إلى بريدك. افتحه ثم سجّل الدخول بنفس كلمة المرور.");
+ }catch(e){console.error(e);toast("تعذّر الاتصال بالخادم")}
+ finally{authBusy=false}
+}
+
+/* Validates the signed-in user, loads role + profile, then opens the app */
+async function beginSession(expected){
+ const{data:{session}}=await sb.auth.getSession();
+ if(!session)return false;
+ const deny=async msg=>{try{await sb.auth.signOut({scope:"local"})}catch(e){}toast(msg);return false};
+ const{data:isAdm,error:e1}=await sb.rpc("is_admin");
+ if(e1)return deny("تعذّر التحقق من الحساب");
+ const r=isAdm===true?"admin":"customer";
+ if(expected&&r!==expected)return deny(expected==="admin"?"هذا الحساب ليس حساب إدارة":"استخدم تبويب دخول الإدارة");
+ const email=session.user.email||"";
+ if(r==="customer"&&!email.endsWith(PHONE_DOMAIN))return deny("هذا الحساب غير مصرّح له بالدخول");
+ let name=ADMIN_NAME,phone="";
+ if(r==="customer"){
+  const{data,error}=await sb.from("profiles").select("name,phone").eq("id",session.user.id).single();
+  if(error||!data)return deny("تعذّر تحميل بيانات الحساب");
+  name=data.name||"عميل";phone=data.phone||"";
+ }
+ currentUser={id:session.user.id,name,phone};role=r;
+ const saved=loadSession("sc_cart");
+ cart=(r==="customer"&&Array.isArray(saved))?saved.filter(x=>x&&Number.isFinite(x.id)&&Number.isFinite(x.price)&&Number.isInteger(x.qty)&&x.qty>0):[];
+ await enterApp();
+ return true;
+}
+async function enterApp(){
+ el("loginPage").classList.add("hidden");
+ el("app").classList.remove("hidden");
+ ["customerPassword","adminPassword"].forEach(id=>el(id).value="");
+ el("welcomeUser").textContent="مرحباً، "+currentUser.name;
+ el("customerNav").classList.toggle("hidden",role==="admin");
+ el("adminNav").classList.toggle("hidden",role!=="admin");
+ try{await Promise.all([loadProducts(),loadOrders(),loadMessages(),role==="admin"?loadProfiles():null])}
+ catch(e){console.error(e);toast("تعذّر تحميل بعض البيانات من الخادم")}
+ startLive();
+ updateCartCount();
+ showPage(role==="admin"?"dashboard":"home");
+}
+function resetUI(){
+ stopLive();
+ currentUser=null;role=null;cart=[];selectedChatId=null;orders=[];messages=[];profiles={};
+ try{sessionStorage.removeItem("sc_cart")}catch(e){}
+ updateCartCount();updateAdminBadge();
+ el("app").classList.add("hidden");
+ el("loginPage").classList.remove("hidden");
+ ["customerName","customerPhone","customerPassword","adminEmail","adminPassword"].forEach(id=>el(id).value="");
+ showLoginType("customer");showCustMode("login");
+}
+async function logout(){
+ try{await sb.auth.signOut({scope:"local"})}catch(e){console.error(e)}
+ resetUI();
+}
+sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT"&&currentUser)setTimeout(resetUI,0)});
+
+/* ===== live updates (realtime + polling fallback) ===== */
+let channel=null,rtOk=false,pollTimer=null,liveBusy=false;
+function startLive(){
+ stopLive();
+ channel=sb.channel("sc-live")
+  .on("postgres_changes",{event:"*",schema:"public",table:"messages"},()=>liveRefresh("messages"))
+  .on("postgres_changes",{event:"*",schema:"public",table:"orders"},()=>liveRefresh("orders"))
+  .subscribe(s=>{rtOk=s==="SUBSCRIBED"});
+ pollTimer=setInterval(()=>{if(!rtOk&&document.visibilityState==="visible")liveRefresh("all")},15000);
+}
+function stopLive(){
+ if(channel){try{sb.removeChannel(channel)}catch(e){}channel=null}
+ clearInterval(pollTimer);pollTimer=null;rtOk=false;
+}
+async function liveRefresh(what){
+ if(!currentUser||liveBusy)return;
+ liveBusy=true;
+ try{
+  if(what!=="messages")await loadOrders();
+  if(what!=="orders"){await loadMessages();if(role==="admin")await loadProfiles()}
+  if(!(currentPage==="adminOrders"&&document.activeElement&&document.activeElement.tagName==="SELECT")&&currentPage!=="cart"&&currentPage!=="home"&&currentPage!=="manageProducts")renderPage(currentPage);
+  updateAdminBadge();
+ }catch(e){console.error(e)}
+ finally{liveBusy=false}
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")liveRefresh("all")});
+
+/* ===== navigation ===== */
+function renderPage(page){
+ if(page==="home")renderProducts();
+ else if(page==="cart")renderCart();
+ else if(page==="orders")renderCustomerOrders();
+ else if(page==="chat")renderCustomerChat();
+ else if(page==="dashboard")renderDashboard();
+ else if(page==="manageProducts")renderAdminProducts();
+ else if(page==="adminOrders")renderAdminOrders();
+ else if(page==="adminChat")renderAdminChatPage();
+}
+async function showPage(page,opts){
+ const pages=["home","cart","orders","chat","dashboard","manageProducts","adminOrders","adminChat"];
+ pages.forEach(p=>el(p+"Page").classList.add("hidden"));
+ el(page+"Page").classList.remove("hidden");
+ currentPage=page;
+ if(page==="adminChat"){selectedChatId=null;el("adminChatArea").classList.add("hidden")}
+ renderPage(page);updateAdminBadge();
+ if(opts==="products")setTimeout(()=>el("productsSection").scrollIntoView({behavior:"smooth"}),30);
+ else window.scrollTo({top:0,behavior:"smooth"});
+ try{await refreshData(page);if(currentPage===page){renderPage(page);updateAdminBadge()}}
+ catch(e){console.error(e);toast("تعذّر تحديث البيانات من الخادم")}
+}
+
+/* ===== storefront ===== */
+function renderCategories(){
+ const cats=["الكل",...new Set(products.map(p=>p.category))];
+ el("categories").innerHTML=cats.map(c=>
+ `<button class="category ${selectedCategory===c?"active":""}" aria-pressed="${selectedCategory===c}" data-cat="${escapeHTML(c)}" onclick="filterCategory(this.dataset.cat)">${escapeHTML(c)}</button>`
+ ).join("");
+}
+function filterCategory(c){selectedCategory=c;renderProducts()}
+function renderHeroMenu(){
+ el("heroMenu").innerHTML=products.slice(0,4).map(p=>`
+ <div class="menu-row">
+  <div class="thumb">${imageContent(p.image)}</div>
+  <b>${escapeHTML(p.name)}</b>
+  <span class="price">${money(p.price)}</span>
+  <button class="add-btn" onclick="addToCart(${p.id})" aria-label="أضف ${escapeHTML(p.name)} للسلة">+</button>
+ </div>`).join("");
+}
+function renderProducts(){
+ if(selectedCategory!=="الكل"&&!products.some(p=>p.category===selectedCategory))selectedCategory="الكل";
+ renderCategories();renderHeroMenu();
+ const list=products.filter(p=>selectedCategory==="الكل"||p.category===selectedCategory);
+ el("productsGrid").innerHTML=list.length?list.map(p=>`
+ <article class="product">
+  <div class="product-img">${imageContent(p.image)}</div>
+  <div class="product-info">
+   <h3>${escapeHTML(p.name)}</h3>
+   <p>${escapeHTML(p.description)}</p>
+   <div class="product-bottom">
+    <span class="price">${money(p.price)}</span>
+    <button class="add-btn" onclick="addToCart(${p.id})">+ أضف للسلة</button>
+   </div>
+  </div>
+ </article>`).join(""):'<div class="empty">لا توجد منتجات في هذا التصنيف.</div>';
+}
+function imageContent(value){
+ const s=String(value||"🍰");
+ if(/^https?:\/\//i.test(s))return `<img src="${escapeHTML(s)}" alt="صورة المنتج" onerror="this.parentElement.textContent='🍰'">`;
+ return escapeHTML(s);
+}
+function addToCart(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ const item=cart.find(x=>x.id===id);
+ if(item)item.qty++;else cart.push({...p,qty:1});
+ updateCartCount();toast("تمت إضافة المنتج إلى السلة");
+}
+function updateCartCount(){
+ el("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ if(currentUser&&role==="customer")storeSession("sc_cart",cart);
+}
+function syncCart(){
+ let changed=false;
+ cart=cart.filter(x=>{
+  const p=products.find(q=>q.id===x.id);
+  if(!p){changed=true;return false}
+  if(p.price!==x.price||p.name!==x.name){x.price=p.price;x.name=p.name;changed=true}
+  return true;
+ });
+ if(changed)updateCartCount();
+ return changed;
+}
+function renderCart(){
+ if(syncCart())toast("تم تحديث السلة حسب آخر الأسعار والمنتجات المتاحة");
+ const box=el("cartItems");
+ if(!cart.length){box.innerHTML='<div class="empty">سلتك فارغة. أضف منتجات من القائمة.</div>';el("cartTotal").textContent="";return}
+ box.innerHTML=cart.map(x=>`
+ <div class="cart-row">
+  <div><b>${escapeHTML(x.name)}</b><br><small>${money(x.price)}</small></div>
+  <div class="qty">
+   <button onclick="changeQty(${x.id},1)">+</button>
+   <b>${x.qty}</b>
+   <button onclick="changeQty(${x.id},-1)">−</button>
+   <button class="small-btn delete" onclick="removeCart(${x.id})">حذف</button>
+  </div>
+ </div>`).join("");
+ el("cartTotal").textContent="الإجمالي: "+money(cart.reduce((s,x)=>s+x.price*x.qty,0));
+}
+function changeQty(id,n){
+ const item=cart.find(x=>x.id===id);if(!item)return;
+ item.qty=Math.min(99,item.qty+n);if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+ updateCartCount();renderCart();
+}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);updateCartCount();renderCart()}
+
+async function placeOrder(){
+ if(placing)return;
+ placing=true;
+ try{
+  try{await loadProducts()}catch(e){console.error(e)}
+  if(syncCart()){renderCart();toast("تغيّرت أسعار أو توفر بعض المنتجات، راجع السلة ثم أكّد الطلب");return}
+  if(!cart.length){toast("السلة فارغة");return}
+  const address=el("deliveryAddress").value.trim();
+  if(address.length<5){toast("يرجى كتابة عنوان التوصيل");return}
+  if(address.length>300){toast("العنوان طويل جداً");return}
+  const notes=el("orderNotes").value.trim().slice(0,500);
+  const items=cart.map(x=>({id:x.id,qty:x.qty}));
+  const{error}=await sb.from("orders").insert({items,address,notes});
+  if(error){
+   console.error(error);
+   if(/invalid_items/.test(error.message)){await loadProducts().catch(()=>{});renderCart();toast("تغيّرت بعض المنتجات، راجع السلة ثم أعد المحاولة")}
+   else toast("تعذّر إرسال الطلب، حاول مرة أخرى");
+   return;
+  }
+  cart=[];updateCartCount();
+  el("deliveryAddress").value="";el("orderNotes").value="";
+  toast("تم إرسال طلبك. تابع حالته من صفحة طلباتي");
+  showPage("orders");
+ }catch(e){console.error(e);toast("تعذّر إرسال الطلب، تحقق من الاتصال")}
+ finally{placing=false}
+}
+function renderCustomerOrders(){
+ const mine=orders;
+ el("customerOrders").innerHTML=mine.length?mine.map(o=>`
+ <div class="panel">
+  <b>طلب رقم #${o.id}</b> <span class="status">${escapeHTML(o.status)}</span>
+  <p style="margin:10px 0;color:#8c817a;font-size:12px">${escapeHTML(o.date)}</p>
+  <p>${o.items.map(i=>escapeHTML(i.name)+" × "+escapeHTML(i.qty)).join("، ")}</p>
+  <p style="margin-top:10px"><b>${money(o.total)}</b></p>
+  <p style="font-size:12px;color:#6f645d">العنوان: ${escapeHTML(o.address)}</p>
+  ${o.notes?`<p style="font-size:12px;color:#6f645d">ملاحظاتك: ${escapeHTML(o.notes)}</p>`:""}
+  ${o.status==="قيد المراجعة"?`<button class="small-btn delete" style="margin-top:8px" onclick="cancelOrder(${o.id})">إلغاء الطلب</button>`:""}
+ </div>`).join(""):'<div class="empty">لم تقم بإرسال أي طلب بعد.</div>';
+}
+async function cancelOrder(id){
+ const o=orders.find(x=>x.id===id);
+ if(!o||o.status!=="قيد المراجعة")return;
+ if(!confirm("هل تريد إلغاء هذا الطلب؟"))return;
+ const{error}=await sb.rpc("cancel_order",{p_id:id});
+ if(error){console.error(error);toast("لا يمكن إلغاء الطلب لأن حالته تغيّرت")}
+ else toast("تم إلغاء الطلب");
+ try{await loadOrders()}catch(e){console.error(e)}
+ renderCustomerOrders();
+}
+
+/* ===== admin: dashboard / products / orders ===== */
+function renderDashboard(){
+ el("statProducts").textContent=products.length;
+ el("statOrders").textContent=orders.length;
+ el("statSales").textContent=money(orders.filter(o=>o.status==="مكتمل").reduce((s,o)=>s+o.total,0));
+}
+function renderAdminProducts(){
+ el("adminProductsTable").innerHTML=products.map(p=>`
+ <tr><td><span class="product-thumb">${imageContent(p.image)}</span> ${escapeHTML(p.name)}</td>
+ <td>${escapeHTML(p.category)}</td><td>${money(p.price)}</td>
+ <td><button class="small-btn edit" onclick="editProduct(${p.id})">تعديل</button>
+ <button class="small-btn delete" onclick="deleteProduct(${p.id})">حذف</button></td></tr>`).join("");
+}
+const BASE_CATS=["كيك","شوكولاتة","حلويات شرقية","كب كيك","بسكويت","أخرى"];
+function fillCategoryOptions(selected){
+ const cats=[...new Set([...BASE_CATS,...products.map(p=>p.category)])];
+ const sel=el("pCategory");
+ sel.innerHTML=cats.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("")+'<option value="__new">+ تصنيف جديد</option>';
+ sel.value=cats.includes(selected)?selected:cats[0];
+ toggleNewCategory();
+}
+function toggleNewCategory(){
+ const isNew=el("pCategory").value==="__new";
+ const input=el("pNewCategory");
+ input.classList.toggle("hidden",!isNew);
+ if(!isNew)input.value="";
+}
+function openProductModal(){
+ fillCategoryOptions();
+ el("editProductId").value="";
+ el("modalTitle").textContent="إضافة منتج جديد";
+ ["pName","pDescription","pPrice","pImage"].forEach(id=>el(id).value="");
+ el("productModal").classList.remove("hidden");
+}
+function closeProductModal(){el("productModal").classList.add("hidden")}
+function editProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ el("editProductId").value=p.id;
+ el("modalTitle").textContent="تعديل المنتج";
+ el("pName").value=p.name;
+ el("pDescription").value=p.description;
+ el("pPrice").value=p.price;
+ fillCategoryOptions(p.category);
+ el("pImage").value=p.image;
+ el("productModal").classList.remove("hidden");
+}
+async function saveProduct(){
+ const name=el("pName").value.trim();
+ const description=el("pDescription").value.trim();
+ const price=Math.round(Number(el("pPrice").value)*100)/100;
+ let category=el("pCategory").value;
+ if(category==="__new")category=el("pNewCategory").value.trim();
+ if(!category||category==="الكل"){toast("اكتب اسماً صحيحاً للتصنيف");return}
+ const image=el("pImage").value.trim()||"🍰";
+ const id=el("editProductId").value;
+ if(!name||!description||!Number.isFinite(price)||price<=0||price>=100000){toast("تأكد من تعبئة بيانات المنتج بشكل صحيح");return}
+ if(name.length>100||description.length>500||category.length>30||image.length>500){toast("أحد الحقول أطول من المسموح");return}
+ const row={name,description,price,category,image};
+ const{data,error}=await (id?sb.from("products").update(row).eq("id",Number(id)).select("id"):sb.from("products").insert(row).select("id"));
+ if(error||!data||!data.length){console.error(error);toast("تعذّر حفظ المنتج");return}
+ try{await loadProducts()}catch(e){console.error(e)}
+ closeProductModal();renderAdminProducts();renderDashboard();toast("تم حفظ المنتج بنجاح");
+}
+async function deleteProduct(id){
+ if(!confirm("هل تريد حذف هذا المنتج؟"))return;
+ const{data,error}=await sb.from("products").delete().eq("id",id).select("id");
+ if(error||!data||!data.length){console.error(error);toast("تعذّر حذف المنتج");return}
+ try{await loadProducts()}catch(e){console.error(e)}
+ renderAdminProducts();renderDashboard();toast("تم حذف المنتج");
+}
+function renderAdminOrders(){
+ el("adminOrdersTable").innerHTML=orders.length?orders.map(o=>`
+ <tr>
+ <td>#${o.id}<span class="order-note">${escapeHTML(o.date)}</span></td><td>${escapeHTML(o.customer)}</td><td>${escapeHTML(o.phone)}</td>
+ <td>${o.items.map(i=>escapeHTML(i.name)+" × "+escapeHTML(i.qty)).join("<br>")}${o.notes?`<span class="order-note">ملاحظة: ${escapeHTML(o.notes)}</span>`:""}</td>
+ <td>${money(o.total)}</td><td>${escapeHTML(o.address)}</td>
+ <td><span class="status">${escapeHTML(o.status)}</span></td>
+ <td><select onchange="updateOrder(${o.id},this.value)">
+ ${ORDER_STATUSES.map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
+ </select> <button class="small-btn delete" onclick="deleteOrder(${o.id})">حذف</button></td>
+ </tr>`).join(""):'<tr><td colspan="8">لا توجد طلبات حالياً.</td></tr>';
+}
+async function deleteOrder(id){
+ if(!confirm("هل تريد حذف هذا الطلب نهائياً؟"))return;
+ const{data,error}=await sb.from("orders").delete().eq("id",id).select("id");
+ if(error||!data||!data.length){console.error(error);toast("تعذّر حذف الطلب");return}
+ try{await loadOrders()}catch(e){console.error(e)}
+ renderAdminOrders();renderDashboard();toast("تم حذف الطلب");
+}
+async function updateOrder(id,status){
+ if(!ORDER_STATUSES.includes(status))return;
+ const{data,error}=await sb.from("orders").update({status}).eq("id",id).select("id");
+ const ok=!error&&data&&data.length;
+ if(!ok)console.error(error);
+ try{await loadOrders()}catch(e){console.error(e)}
+ renderAdminOrders();renderDashboard();
+ toast(ok?"تم تحديث حالة الطلب":"تعذّر تحديث الطلب");
+}
+
+/* ===== chat ===== */
+function renderMessages(container,list){
+ container.innerHTML=list.length?list.map(m=>`
+ <div class="message ${m.sender==="admin"?"admin":"customer"}">
+  ${escapeHTML(m.text)}<small>${escapeHTML(m.senderName)} • ${escapeHTML(m.time)}</small>
+ </div>`).join(""):'<div class="empty">ابدأ المحادثة بإرسال رسالة.</div>';
+ container.scrollTop=container.scrollHeight;
+}
+function renderCustomerChat(){
+ if(!currentUser)return;
+ renderMessages(el("customerMessages"),messages.filter(m=>m.customerId===currentUser.id));
+}
+async function sendCustomerMessage(){
+ if(sending)return;
+ const input=el("customerMessageInput");
+ const text=input.value.trim();if(!text)return;
+ sending=true;
+ try{
+  const{error}=await sb.from("messages").insert({text:text.slice(0,1000)});
+  if(error){console.error(error);toast("تعذّر إرسال الرسالة");return}
+  input.value="";
+  await loadMessages();renderCustomerChat();
+ }catch(e){console.error(e);toast("تعذّر إرسال الرسالة")}
+ finally{sending=false}
+}
+function unreadFor(id){return messages.filter(m=>m.customerId===id&&m.sender==="customer"&&!m.read).length}
+function updateAdminBadge(){
+ const b=el("adminMsgBadge");if(!b)return;
+ const n=role==="admin"?messages.filter(m=>m.sender==="customer"&&!m.read).length:0;
+ b.textContent=n;b.classList.toggle("hidden",n===0);
+}
+function markSeen(id){
+ let changed=false;
+ messages.forEach(m=>{if(m.customerId===id&&m.sender==="customer"&&!m.read){m.read=true;changed=true}});
+ if(changed)sb.from("messages").update({read_by_admin:true}).eq("customer_id",id).eq("sender","customer").eq("read_by_admin",false)
+  .then(({error})=>{if(error)console.error(error)});
+}
+function custInfo(id){
+ if(profiles[id])return{name:profiles[id].name||"عميل",phone:profiles[id].phone||""};
+ const m=messages.find(x=>x.customerId===id&&x.sender==="customer");
+ return{name:m?m.senderName:"عميل",phone:""};
+}
+function renderChatList(){
+ const last=new Map();
+ messages.forEach(m=>{if(m.sender==="customer")last.set(m.customerId,m.id)});
+ const ids=[...last.entries()].sort((a,b)=>b[1]-a[1]).map(e=>e[0]);
+ el("chatCustomers").innerHTML=ids.length?ids.map(id=>{
+  const info=custInfo(id),n=unreadFor(id);
+  return `
+ <div class="cart-row">
+  <div><b>${escapeHTML(info.name)}</b>${n?` <span class="badge">${n} جديدة</span>`:""}<br><small>${escapeHTML(info.phone)}</small></div>
+  <button class="primary" data-id="${escapeHTML(id)}" onclick="openAdminChat(this.dataset.id)">فتح المحادثة</button>
+ </div>`}).join(""):'<div class="empty">لا توجد رسائل من العملاء حتى الآن.</div>';
+ updateAdminBadge();
+}
+function renderAdminChatPage(){
+ renderChatList();
+ if(selectedChatId)renderMessages(el("adminMessages"),messages.filter(m=>m.customerId===selectedChatId));
+}
+function openAdminChat(id){
+ selectedChatId=id;markSeen(id);renderChatList();
+ el("chatCustomerTitle").textContent="محادثة مع "+custInfo(id).name;
+ el("adminChatArea").classList.remove("hidden");
+ renderMessages(el("adminMessages"),messages.filter(m=>m.customerId===id));
+}
+async function sendAdminMessage(){
+ if(!selectedChatId||sending)return;
+ const input=el("adminMessageInput");
+ const text=input.value.trim();if(!text)return;
+ sending=true;
+ try{
+  const{error}=await sb.from("messages").insert({customer_id:selectedChatId,text:text.slice(0,1000)});
+  if(error){console.error(error);toast("تعذّر إرسال الرد");return}
+  input.value="";
+  await loadMessages();renderAdminChatPage();
+ }catch(e){console.error(e);toast("تعذّر إرسال الرد")}
+ finally{sending=false}
+}
+
+/* ===== utilities ===== */
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function toast(message){
+ const old=document.querySelector(".toast");if(old)old.remove();
+ const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=message;
+ document.body.appendChild(t);setTimeout(()=>t.remove(),3200);
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeProductModal()});
+["customerName","customerPhone","customerPassword"].forEach(id=>el(id).addEventListener("keydown",e=>{if(e.key==="Enter")customerSubmit()}));
+["adminEmail","adminPassword"].forEach(id=>el(id).addEventListener("keydown",e=>{if(e.key==="Enter")adminLogin()}));
+
+/* ===== boot ===== */
+(async function init(){
+ if(/error_description=/.test(location.hash)){
+  toast("رابط التأكيد غير صالح أو منتهي، أنشئ كلمة المرور من جديد");
+  history.replaceState(null,"",location.pathname+location.search);
+ }
+ try{
+  const{data:{session}}=await sb.auth.getSession();
+  if(session&&await beginSession(null))return;
+ }catch(e){console.error(e)}
+ showLogin();
+})();
+</script>
+</body>
+</html>
